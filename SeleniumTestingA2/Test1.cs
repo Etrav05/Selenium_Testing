@@ -9,7 +9,7 @@ using static System.Net.WebRequestMethods;
 namespace SeleniumTestingA2 {
     [TestClass]
     public class SeleniumTests {
-        private IWebDriver driver;
+        private IWebDriver driver; // Define what will be the web driver
 
         private void FillRegistrationForm(string province, string participantCount, string days) {
             driver.FindElement(By.Id("firstName")).SendKeys("Evan");                        // Enter my name
@@ -33,9 +33,9 @@ namespace SeleniumTestingA2 {
         }
 
         [TestInitialize]
-        public void Setup() {  // Setup the tests so that we're not entering all 10 values every single test method 
-            driver = new ChromeDriver();
-            driver.Manage().Window.Maximize();
+        public void Setup() {                    // Setup the chrome pages before each test
+            driver = new ChromeDriver();        // Open chrome
+            driver.Manage().Window.Maximize(); // Maximize the window
         }
 
         ///////////// PROVINCE SELECTION /////////////
@@ -43,9 +43,9 @@ namespace SeleniumTestingA2 {
         public void Fill_Form_Ontario_Verify_viewRegistration_Opened() {
 
             // Arrange
-            driver.Navigate().GoToUrl("http://localhost/register/index.html");
+            driver.Navigate().GoToUrl("http://localhost/register/index.html"); // Open the locally hosted website
 
-            var registerBtn = driver.FindElement(By.Id("btnSubmit"));
+            var registerBtn = driver.FindElement(By.Id("btnSubmit"));        // find the register button on the web page
 
             string province = "ON";
             string participants = "1";
